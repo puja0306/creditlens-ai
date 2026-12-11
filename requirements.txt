@@ -1,11 +1,8 @@
+streamlit
 pandas
 numpy
-openpyxl
-pdfplumber
-xgboost
 scikit-learn
+xgboost
 shap
-chromadb
-sentence-transformers
-streamlit
+plotly
 fpdf2
