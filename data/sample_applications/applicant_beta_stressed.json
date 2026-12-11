@@ -1,0 +1,50 @@
+{
+  "applicant_id": "APP-2026-102",
+  "company_name": "Beta Precision Components Pvt Ltd",
+  "cin": "U28999MH2018PTC310455",
+  "segment": "MSME - Manufacturing",
+  "sector": "Auto Ancillary & Tooling",
+  "facility_requested": {
+    "cash_credit_lakhs": 300.0,
+    "term_loan_capex_lakhs": 450.0,
+    "total_facility_lakhs": 750.0,
+    "offered_interest_rate": 0.105,
+    "tenure_years": 5,
+    "wc_purpose": "Working capital gap funding",
+    "capex_purpose": "CNC machinery expansion"
+  },
+  "capital_structure": {
+    "equity_lakhs": 320.0,
+    "cost_of_equity": 0.16,
+    "existing_debt_lakhs": 580.0,
+    "existing_cost_of_debt": 0.105,
+    "tax_rate": 0.25
+  },
+  "financials_lakhs": {
+    "revenue": 1650.0,
+    "ebitda": 165.0,
+    "depreciation": 55.0,
+    "existing_interest": 61.0,
+    "pat": 36.0,
+    "current_assets": 680.0,
+    "inventory": 310.0,
+    "receivables": 340.0,
+    "cash": 30.0,
+    "current_liabilities": 620.0,
+    "total_outside_liabilities": 1200.0,
+    "tangible_net_worth": 320.0
+  },
+  "bureau_and_audit": {
+    "cibil_cmr": 7,
+    "dpd_history": "1 instance of 45 DPD in Q2 FY26",
+    "auditor_qualification": true,
+    "auditor_notes": "Emphasis of matter: Receivables >180 days at Rs 145L; delayed EPF deposit noted.",
+    "litigation_count": 1,
+    "litigation_details": [
+      "Pending MSME Samadhaan vendor dispute of Rs 42 lakhs"
+    ],
+    "sector_news": [
+      "Auto component suppliers facing working capital stretch amid OEM schedule revisions"
+    ]
+  }
+}

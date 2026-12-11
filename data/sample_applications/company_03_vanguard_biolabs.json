@@ -1,0 +1,48 @@
+{
+  "applicant_id": "APP-2026-103",
+  "company_name": "Vanguard BioLabs Ltd",
+  "cin": "U24230TG2019PLC134890",
+  "segment": "MSME - Mid-Corporate",
+  "sector": "Pharmaceuticals & API Manufacturing",
+  "facility_requested": {
+    "cash_credit_lakhs": 250.0,
+    "term_loan_capex_lakhs": 400.0,
+    "total_facility_lakhs": 650.0,
+    "offered_interest_rate": 0.0875,
+    "tenure_years": 5,
+    "wc_purpose": "Export API raw material procurement",
+    "capex_purpose": "USFDA-compliant cleanroom expansion"
+  },
+  "capital_structure": {
+    "equity_lakhs": 780.0,
+    "cost_of_equity": 0.145,
+    "existing_debt_lakhs": 180.0,
+    "existing_cost_of_debt": 0.09,
+    "tax_rate": 0.25
+  },
+  "financials_lakhs": {
+    "revenue": 1920.0,
+    "ebitda": 384.0,
+    "depreciation": 48.0,
+    "existing_interest": 16.0,
+    "pat": 240.0,
+    "current_assets": 640.0,
+    "inventory": 180.0,
+    "receivables": 310.0,
+    "cash": 150.0,
+    "current_liabilities": 290.0,
+    "total_outside_liabilities": 470.0,
+    "tangible_net_worth": 780.0
+  },
+  "bureau_and_audit": {
+    "cibil_cmr": 2,
+    "dpd_history": "0 DPD in last 36 months",
+    "auditor_qualification": false,
+    "auditor_notes": "Unqualified audit opinion. Strong export realizations and zero statutory delays.",
+    "litigation_count": 0,
+    "litigation_details": [],
+    "sector_news": [
+      "Indian specialty API exports seeing steady margin recovery"
+    ]
+  }
+}

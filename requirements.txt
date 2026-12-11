@@ -1,0 +1,11 @@
+pandas
+numpy
+openpyxl
+pdfplumber
+xgboost
+scikit-learn
+shap
+chromadb
+sentence-transformers
+streamlit
+fpdf2

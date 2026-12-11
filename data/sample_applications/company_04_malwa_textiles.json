@@ -1,0 +1,48 @@
+{
+  "applicant_id": "APP-2026-104",
+  "company_name": "Malwa Textiles & Apparel Pvt Ltd",
+  "cin": "U17100MP2017PTC043211",
+  "segment": "MSME - Manufacturing",
+  "sector": "Textiles & Garment Exports",
+  "facility_requested": {
+    "cash_credit_lakhs": 220.0,
+    "term_loan_capex_lakhs": 280.0,
+    "total_facility_lakhs": 500.0,
+    "offered_interest_rate": 0.0975,
+    "tenure_years": 5,
+    "wc_purpose": "Cotton yarn inventory & seasonal order cycle",
+    "capex_purpose": "Automated weaving looms upgrade"
+  },
+  "capital_structure": {
+    "equity_lakhs": 410.0,
+    "cost_of_equity": 0.155,
+    "existing_debt_lakhs": 340.0,
+    "existing_cost_of_debt": 0.1,
+    "tax_rate": 0.25
+  },
+  "financials_lakhs": {
+    "revenue": 1380.0,
+    "ebitda": 179.0,
+    "depreciation": 42.0,
+    "existing_interest": 34.0,
+    "pat": 77.0,
+    "current_assets": 510.0,
+    "inventory": 230.0,
+    "receivables": 225.0,
+    "cash": 55.0,
+    "current_liabilities": 380.0,
+    "total_outside_liabilities": 720.0,
+    "tangible_net_worth": 410.0
+  },
+  "bureau_and_audit": {
+    "cibil_cmr": 5,
+    "dpd_history": "0 DPD; 2 instances of 12-day technical overdraft regularized",
+    "auditor_qualification": false,
+    "auditor_notes": "Clean audit report; inventory holding period elevated at 98 days.",
+    "litigation_count": 0,
+    "litigation_details": [],
+    "sector_news": [
+      "Domestic apparel demand stable; cotton price volatility moderating"
+    ]
+  }
+}

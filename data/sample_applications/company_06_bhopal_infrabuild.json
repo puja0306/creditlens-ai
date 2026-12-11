@@ -1,0 +1,50 @@
+{
+  "applicant_id": "APP-2026-106",
+  "company_name": "Bhopal InfraBuild Contractors Pvt Ltd",
+  "cin": "U45200MP2016PTC036119",
+  "segment": "Mid-Corporate - EPC",
+  "sector": "Civil Infrastructure & EPC",
+  "facility_requested": {
+    "cash_credit_lakhs": 350.0,
+    "term_loan_capex_lakhs": 300.0,
+    "total_facility_lakhs": 650.0,
+    "offered_interest_rate": 0.1075,
+    "tenure_years": 5,
+    "wc_purpose": "Working capital for municipal road contracts",
+    "capex_purpose": "Earthmoving & batching plant equipment"
+  },
+  "capital_structure": {
+    "equity_lakhs": 360.0,
+    "cost_of_equity": 0.165,
+    "existing_debt_lakhs": 520.0,
+    "existing_cost_of_debt": 0.105,
+    "tax_rate": 0.25
+  },
+  "financials_lakhs": {
+    "revenue": 1780.0,
+    "ebitda": 195.0,
+    "depreciation": 52.0,
+    "existing_interest": 55.0,
+    "pat": 66.0,
+    "current_assets": 740.0,
+    "inventory": 290.0,
+    "receivables": 410.0,
+    "cash": 40.0,
+    "current_liabilities": 610.0,
+    "total_outside_liabilities": 1130.0,
+    "tangible_net_worth": 360.0
+  },
+  "bureau_and_audit": {
+    "cibil_cmr": 6,
+    "dpd_history": "1 instance of 32 DPD in Q3 FY26 due to delayed bill realization",
+    "auditor_qualification": true,
+    "auditor_notes": "Emphasis of matter: Retention money & >180-day govt receivables at Rs 165L.",
+    "litigation_count": 1,
+    "litigation_details": [
+      "Arbitration claim of Rs 58 lakhs pending with sub-contractor"
+    ],
+    "sector_news": [
+      "EPC contractors experiencing stretched working capital cycles"
+    ]
+  }
+}

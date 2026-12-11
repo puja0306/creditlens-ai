@@ -1,0 +1,48 @@
+{
+  "applicant_id": "APP-2026-105",
+  "company_name": "Sahyadri ColdChain Logistics Pvt Ltd",
+  "cin": "U63020MH2020PTC341902",
+  "segment": "MSME - Services",
+  "sector": "Cold-Chain Supply & Warehousing",
+  "facility_requested": {
+    "cash_credit_lakhs": 120.0,
+    "term_loan_capex_lakhs": 480.0,
+    "total_facility_lakhs": 600.0,
+    "offered_interest_rate": 0.09,
+    "tenure_years": 6,
+    "wc_purpose": "Fleet fuel & pharma cold-storage operations",
+    "capex_purpose": "Refrigerated fleet & solar cold-warehouse"
+  },
+  "capital_structure": {
+    "equity_lakhs": 540.0,
+    "cost_of_equity": 0.15,
+    "existing_debt_lakhs": 210.0,
+    "existing_cost_of_debt": 0.092,
+    "tax_rate": 0.25
+  },
+  "financials_lakhs": {
+    "revenue": 1150.0,
+    "ebitda": 253.0,
+    "depreciation": 58.0,
+    "existing_interest": 19.0,
+    "pat": 132.0,
+    "current_assets": 390.0,
+    "inventory": 35.0,
+    "receivables": 245.0,
+    "cash": 110.0,
+    "current_liabilities": 210.0,
+    "total_outside_liabilities": 420.0,
+    "tangible_net_worth": 540.0
+  },
+  "bureau_and_audit": {
+    "cibil_cmr": 3,
+    "dpd_history": "0 DPD in last 24 months",
+    "auditor_qualification": false,
+    "auditor_notes": "Unqualified audit opinion. Multi-year anchor contracts with FMCG clients.",
+    "litigation_count": 0,
+    "litigation_details": [],
+    "sector_news": [
+      "Organized cold-chain utilization above 85% across western corridors"
+    ]
+  }
+}
