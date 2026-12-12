@@ -19,52 +19,64 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- Comprehensive Banking Glossary & Crens in Duty Intelligence ---
-BANKING_GLOSSARY = {
+# --- Comprehensive Website, Underwriting & Banking Intelligence for Crens in Duty ---
+WEBSITE_AND_BANKING_KB = {
     "dscr": (
-        "**Debt Service Coverage Ratio (DSCR)** measures cash flow available to pay current debt obligations:\n"
+        "**Debt Service Coverage Ratio (DSCR)** measures cash flow available to service annual debt obligations:\n"
         "- **Formula:** `(PAT + Depreciation + Interest) / (Annual Principal + Annual Interest)`\n"
-        "- **Policy Floor:** `>= 1.25x` in Base Case and `>= 1.15x` under Revenue Stress. Below `1.15x` signals cash-flow strain."
+        "- **Website Policy Floor:** `>= 1.25x` in Base Case and `>= 1.15x` under the Revenue Stress Shock slider. Below `1.15x` triggers a financial difficulty flag."
     ),
     "tol/tnw": (
-        "**Total Outside Liabilities to Tangible Net Worth (TOL/TNW)** measures total leverage against promoter equity:\n"
-        "- **Pre-Loan Norm:** `<= 2.00x` | **Post-Sanction Norm:** `<= 2.50x`. Higher ratios mean creditors bear more risk than owners."
+        "**Total Outside Liabilities to Tangible Net Worth (TOL/TNW)** measures total debt leverage against promoter net worth:\n"
+        "- **Pre-Loan Norm:** `<= 2.00x` | **Post-Sanction Norm:** `<= 2.50x`. Exceeding `2.50x` indicates over-leveraging after adding the new facility."
     ),
     "wacc": (
         "**Weighted Average Cost of Capital (WACC)** blends after-tax cost of debt and cost of equity:\n"
-        "- Adding lower-cost bank debt (`~8.5%–10.5%` pre-tax, tax-shielded at `25%`) reduces WACC relative to `15%` equity, improving project NPV."
+        "- Replacing expensive `15%` equity weight with lower-cost tax-shielded bank debt (`25%` tax rate) lowers post-sanction WACC (shown in basis points `-bps` on the 4th KPI tile)."
     ),
     "cmr": (
-        "**CIBIL Commercial Rank (CMR-1 to CMR-10)** scores MSME/corporate creditworthiness:\n"
-        "- **CMR-1 to CMR-3:** Prime / Low Risk | **CMR-4 to CMR-6:** Moderate Risk | **CMR-7 to CMR-10:** High Risk / Sub-prime (triggers stricter covenants or decline)."
+        "**CIBIL Commercial Rank (CMR-1 to CMR-10)** scores MSME and corporate creditworthiness:\n"
+        "- **CMR-1 to CMR-3:** Prime / Low Risk | **CMR-4 to CMR-6:** Moderate Risk | **CMR-7 to CMR-10:** High Risk / Sub-prime (triggers Credit Committee escalation or decline)."
     ),
     "shap": (
-        "**SHAP (SHapley Additive exPlanations)** decomposes the XGBoost Probability of Default (PD) into exact feature contributions:\n"
-        "- **Negative SHAP (`-`):** Reduces default probability (credit strength).\n"
-        "- **Positive SHAP (`+`):** Increases default probability (risk driver)."
+        "**SHAP (SHapley Additive exPlanations)** explains the XGBoost Probability of Default (PD) shown in Tab 2:\n"
+        "- **Orange Bars (`-` negative SHAP):** Push default probability *down* (credit strengths).\n"
+        "- **Red Bars (`+` positive SHAP):** Push default probability *up* (risk drivers)."
+    ),
+    "pd": (
+        "**12-Month Probability of Default (PD)** is predicted by the calibrated XGBoost credit scoring engine (2nd KPI tile) and mapped to an internal risk grade (`CR-1` through `CR-6`) and decision (`GO`, `AMBER`, or `NO-GO`)."
     ),
     "mpbf": (
-        "**Maximum Permissible Bank Finance (MPBF / Turnover Method)** under RBI working capital norms:\n"
-        "- Typically `20%` of projected annual turnover for MSMEs (with `5%` promoter margin), ring-fenced against paid inventory and `<90-day` receivables."
+        "**Maximum Permissible Bank Finance (MPBF / Turnover Method)** under RBI working capital rules:\n"
+        "- Typically `20%` of projected annual turnover for MSMEs, backed by paid inventory and receivables aged under 90 days."
     ),
     "ews": (
-        "**Early Warning System (EWS)** monitors post-disbursement account conduct:\n"
-        "- Tracks monthly escrow/GST cash inflows against projections; a `>= 20%` drop triggers automated drawing power freeze and special mention review."
+        "**Early Warning System (EWS)** (bottom of Tab 4 — *CAM Export & EWS*) simulates post-disbursement account monitoring:\n"
+        "- If monthly escrow/GST cash inflows drop by `20% or more` (`<= -20%`), an automated drawing power freeze is triggered."
     ),
     "cam": (
-        "**Credit Appraisal Memorandum (CAM)** is the formal underwriting dossier placed before the Credit Sanctioning Committee covering borrower profile, financial spreads, ratio benchmarks, SHAP risk rating, RBI compliance, and sanction covenants."
+        "**Credit Appraisal Memorandum (CAM)** (Tab 4 — *CAM Export & EWS*) is the formal sanction document generated for the Credit Committee. You can edit the Executive Appraisal Summary on screen and click **Download CAM PDF**."
     ),
     "current ratio": (
-        "**Current Ratio** (`Current Assets / Current Liabilities`) measures short-term liquidity. Commercial credit policy requires `>= 1.25x`."
+        "**Current Ratio** (`Current Assets / Current Liabilities`) measures short-term liquidity. Policy benchmark on Tab 1 is `>= 1.25x`."
     ),
     "quick ratio": (
-        "**Quick Ratio (Acid-Test)** (`(Current Assets - Inventory) / Current Liabilities`) tests immediate liquidity without relying on stock liquidation (`>= 0.90x` benchmark)."
+        "**Quick Ratio** (`(Current Assets - Inventory) / Current Liabilities`) tests immediate liquidity without relying on stock sales. Policy benchmark on Tab 1 is `>= 0.90x`."
     ),
     "icr": (
-        "**Interest Coverage Ratio (ICR)** (`EBITDA / Total Interest`) measures operating cushion to service interest (`>= 2.00x` policy floor)."
+        "**Interest Coverage Ratio (ICR)** (`EBITDA / Total Interest`) measures operating earnings cushion to pay interest. Policy benchmark on Tab 1 is `>= 2.00x`."
     ),
     "ebitda": (
-        "**EBITDA (Earnings Before Interest, Taxes, Depreciation & Amortization)** measures core operating cash generation prior to capital structure and non-cash charges (`>= 12.0%` policy floor)."
+        "**EBITDA** (Earnings Before Interest, Taxes, Depreciation & Amortization) measures core operating cash profit. Policy benchmark for EBITDA Margin on Tab 1 is `>= 12.0%`."
+    ),
+    "cash credit": (
+        "**Cash Credit (CC)** is a revolving working capital facility funded against inventory and book debts (`<90 days`), audited under RBI Turnover/MPBF norms."
+    ),
+    "term loan": (
+        "**Capex Term Loan (TL)** is a fixed-tenure installment loan for machinery or infrastructure expansion, ring-fenced via vendor disbursement and a CA end-use certificate."
+    ),
+    "cin": (
+        "**Corporate Identification Number (CIN)** is the unique 21-character registration ID issued by the Ministry of Corporate Affairs (MCA) shown in the borrower header banner."
     ),
 }
 
@@ -89,14 +101,47 @@ def answer_crens_query(
     w = spread["wacc_analysis"]
     b = spread["bureau_and_audit"]
 
+    # 1. Website Tour / UI Structure / Pages / Tabs / Buttons / How it works
+    if any(k in q for k in ["website", "site", "page", "tab", "navigate", "navigation", "feature", "how to use", "how does this work", "interface", "ui", "screen", "button", "slider", "dashboard", "step"]):
+        return (
+            "### CreditLens AI — Complete Website Guide\n"
+            "This platform is organized into **3 progressive stages**:\n"
+            "- **Stage 01 — Welcome Studio:** Full-screen landing screen introducing CreditLens AI with the **Enter Studio →** launch button.\n"
+            "- **Stage 02 — Borrower Dossier Studio:** Choose a pre-loaded corporate dossier, upload a custom `.json` borrower packet, or enter financials manually.\n"
+            "- **Stage 03 — Underwriting Workspace (Current Screen):**\n"
+            "  - **Top Controls:** **← Change Borrower** button and **Revenue Stress Shock (%)** slider (`5%–30%`) that dynamically recalculates Stressed DSCR.\n"
+            "  - **4 KPI Tiles:** Internal Credit Grade, 12M Default Probability (PD), Stressed DSCR, and Post-Sanction WACC.\n"
+            "  - **Tab 1 (*Financials & Cash Flow*):** Bar chart comparing Base Cash Flow, Stressed Cash Flow, and Annual Debt Dues alongside 5 policy ratio benchmarks.\n"
+            "  - **Tab 2 (*SHAP Risk Attribution*):** Horizontal SHAP bar chart and feature table showing what drives the XGBoost PD score.\n"
+            "  - **Tab 3 (*RBI & Bureau Audit*):** Regulatory checks mapped to RBI Master Directions.\n"
+            "  - **Tab 4 (*CAM Export & EWS*):** Editable executive memo, sanction covenants, **Download CAM PDF** button, committee routing buttons, and the **Early Warning System (EWS)** inflow simulator.\n"
+            "  - **Right Panel (*Crens in Duty*):** Your live AI underwriting co-pilot."
+        )
+
+    # 2. Chart & Visual Interpretation ("explain chart", "explain graph", "read shap", "benchmarks")
+    if any(k in q for k in ["chart", "graph", "bar", "visual", "benchmark", "table", "kpi", "tile"]):
+        return (
+            f"### Reading the Charts & KPIs for {comp}\n"
+            f"- **Top 4 KPI Tiles:** Grade **{score['internal_rating']}** (`CMR-{b['cibil_cmr']}`), 12M PD **{score['probability_of_default_pct']}%**, Stressed DSCR **{d['stressed_dscr']}x** (at `-{int(shock_pct*100)}%` shock), and Post-Loan WACC **{w['wacc_post_loan_pct']}%** (`-{int(w['wacc_delta_bps'])} bps`).\n"
+            f"- **Cash Flow vs. Debt Service Chart (Tab 1):** Compares Base Cash (`₹{d['base_cash_available_lakhs']:,.1f}L`) and Stressed Cash (`₹{d['stressed_cash_available_lakhs']:,.1f}L`) against Annual Debt Dues (`₹{d['annual_debt_obligations_lakhs']:,.1f}L`). Both cash bars should stay taller than the brown Debt Dues bar.\n"
+            f"- **SHAP Chart (Tab 2):** Orange bars pointing left (`-`) lower default risk; red bars pointing right (`+`) increase default risk."
+        )
+
+    # 3. Explicit Glossary / Term Definitions
     is_definition_ask = any(
-        phrase in q for phrase in ["what is", "what does", "define", "meaning of", "explain term", "how is", "formula"]
+        phrase in q for phrase in ["what is", "what does", "define", "meaning of", "explain term", "how is", "formula", "full form"]
     )
     if is_definition_ask:
-        for term, explanation in BANKING_GLOSSARY.items():
-            if term in q or (term == "tol/tnw" and ("leverage" in q or "tol" in q)) or (term == "icr" and "interest coverage" in q):
-                return f"### Term Guide: {term.upper()}\n{explanation}"
+        for term, explanation in WEBSITE_AND_BANKING_KB.items():
+            if (
+                term in q
+                or (term == "tol/tnw" and ("leverage" in q or "tol" in q or "tnw" in q))
+                or (term == "icr" and "interest coverage" in q)
+                or (term == "pd" and "probability of default" in q)
+            ):
+                return f"### Concept Guide: {term.upper()}\n{explanation}"
 
+    # 4. P&L / Loss / Profitability / Margins / Revenue
     if any(k in q for k in ["loss", "profit", "pat", "ebitda", "margin", "revenue", "sales", "p&l", "pnl", "income", "earning", "depreciation", "interest"]):
         ebitda_m = r["ebitda_margin_pct"]
         pat_m = round((fin["pat"] / max(fin["revenue"], 1.0)) * 100, 2)
@@ -109,14 +154,15 @@ def answer_crens_query(
         return (
             f"### P&L & Margin Breakdown — {comp}\n"
             f"- **Revenue from Operations:** `₹{fin['revenue']:,.1f} Lakhs`\n"
-            f"- **Operating EBITDA:** `₹{fin['ebitda']:,.1f} Lakhs` (**{ebitda_m}%** margin vs `12.0%` benchmark)\n"
+            f"- **Operating EBITDA:** `₹{fin['ebitda']:,.1f} Lakhs` (**{ebitda_m}%** margin vs `12.0%` policy norm)\n"
             f"- **Depreciation & Amortization:** `₹{fin['depreciation']:,.1f} Lakhs`\n"
             f"- **Existing Finance Cost:** `₹{fin['existing_interest']:,.1f} Lakhs` (ICR: `{r['interest_coverage_ratio']}x`)\n"
             f"- **Profit After Tax (PAT):** `₹{fin['pat']:,.1f} Lakhs` (`{pat_m}%`)\n\n"
             f"{loss_note}"
         )
 
-    if any(k in q for k in ["balance sheet", "asset", "liabilit", "inventory", "receivable", "cash", "net worth", "tnw", "equity", "working capital", "liquidity", "current ratio", "quick ratio"]):
+    # 5. Balance Sheet / Working Capital / Liquidity
+    if any(k in q for k in ["balance sheet", "asset", "liabilit", "inventory", "receivable", "cash", "net worth", "tnw", "equity", "working capital", "liquidity", "current ratio", "quick ratio", "leverage"]):
         return (
             f"### Balance Sheet & Liquidity — {comp}\n"
             f"- **Total Current Assets:** `₹{fin['current_assets']:,.1f}L` *(Cash: `₹{fin['cash']:,.1f}L` | Receivables: `₹{fin['receivables']:,.1f}L` | Inventory: `₹{fin['inventory']:,.1f}L`)*\n"
@@ -126,16 +172,18 @@ def answer_crens_query(
             f"- **Leverage (TOL/TNW):** Pre-loan `{r['pre_loan_tol_tnw']}x` → Post-loan `{r['post_loan_tol_tnw']}x` (`<= 2.50x` norm)"
         )
 
-    if any(k in q for k in ["loan", "facility", "cc", "cash credit", "term loan", "capex", "rate", "interest rate", "tenure", "purpose", "wacc", "cost of capital", "ask"]):
+    # 6. Loan Facility / Pricing / Tenure / WACC
+    if any(k in q for k in ["loan", "facility", "cc", "cash credit", "term loan", "capex", "rate", "interest rate", "tenure", "purpose", "wacc", "cost of capital", "ask", "collateral"]):
         return (
             f"### Credit Facility & Capital Structure — {comp}\n"
             f"- **Total Facility Requested:** **₹{loan['total_facility_lakhs']:,.1f} Lakhs** at **{loan['offered_interest_rate']*100:.2f}% p.a.** for **{loan['tenure_years']} years**\n"
             f"- **Working Capital (Cash Credit):** `₹{loan['cash_credit_lakhs']:,.1f}L` — *{loan.get('wc_purpose', 'Working capital cycle')}*\n"
             f"- **Capex Term Loan:** `₹{loan['term_loan_capex_lakhs']:,.1f}L` — *{loan.get('capex_purpose', 'Fixed asset expansion')}*\n"
             f"- **Existing Debt:** `₹{cap['existing_debt_lakhs']:,.1f}L` (at `{cap['existing_cost_of_debt']*100:.2f}%`) | **Promoter Equity:** `₹{cap['equity_lakhs']:,.1f}L`\n"
-            f"- **WACC Optimization:** Shifts from `{w['wacc_pre_loan_pct']}%` pre-loan to **{w['wacc_post_loan_pct']}%** post-sanction (`-{int(w['wacc_delta_bps'])} bps` tax-shield benefit)"
+            f"- **WACC Impact:** Shifts from `{w['wacc_pre_loan_pct']}%` pre-loan to **{w['wacc_post_loan_pct']}%** post-sanction (`-{int(w['wacc_delta_bps'])} bps`)"
         )
 
+    # 7. DSCR / Stress Test / Repayment Ability
     if any(k in q for k in ["dscr", "stress", "repay", "dues", "obligation", "shock", "coverage", "ability"]):
         status_txt = (
             "**Stress Breach:** Stressed DSCR drops below the `1.15x` policy floor, triggering heightened covenant protection."
@@ -150,6 +198,7 @@ def answer_crens_query(
             f"{status_txt}"
         )
 
+    # 8. Risk Rating / PD / SHAP / Decision
     if any(k in q for k in ["why", "score", "pd", "rating", "grade", "shap", "driver", "decision", "risk", "model", "xgboost", "approve", "decline"]):
         drivers_md = "\n".join(
             [f"- **{x['feature']}** (`{x['value']}`): {x['direction']} (`SHAP {x['shap_impact']:+.3f}`)" for x in score["top_shap_drivers"]]
@@ -161,27 +210,30 @@ def answer_crens_query(
             f"**Feature-Level SHAP Breakdown:**\n{drivers_md}"
         )
 
+    # 9. RBI Compliance / Bureau / CIBIL / Audit / Litigation
     if any(k in q for k in ["rbi", "compliance", "circular", "norm", "legal", "litigation", "audit", "auditor", "cibil", "bureau", "dpd", "news", "sector"]):
         rbi_md = "\n".join([f"- **{c['area']}** [`{c['status']}`]: {c['finding']} *({c['citation']})*" for c in checks])
-        lit_str = "; ".join(b["litigation_details"]) if b["litigation_details"] else "No pending litigation or tax disputes."
+        lit_str = "; ".join(b.get("litigation_details", [])) if b.get("litigation_details") else "No pending litigation or tax disputes."
         news_str = "; ".join(b.get("sector_news", ["No adverse sector alerts."]))
         return (
             f"### Regulatory, Bureau & Legal Diligence — {comp}\n"
-            f"- **CIBIL Commercial Rank:** `CMR-{b['cibil_cmr']}` ({b['dpd_history']})\n"
-            f"- **Statutory Auditor:** `{'QUALIFIED' if b['auditor_qualification'] else 'UNQUALIFIED'}` — {b['auditor_notes']}\n"
-            f"- **Litigation (`{b['litigation_count']}`):** {lit_str}\n"
+            f"- **CIBIL Commercial Rank:** `CMR-{b['cibil_cmr']}` ({b.get('dpd_history', 'Verified')})\n"
+            f"- **Statutory Auditor:** `{'QUALIFIED' if b.get('auditor_qualification') else 'UNQUALIFIED'}` — {b.get('auditor_notes', 'Clean report')}\n"
+            f"- **Litigation (`{b.get('litigation_count', 0)}`):** {lit_str}\n"
             f"- **Sector Intelligence:** {news_str}\n\n"
             f"**RBI Master Directions Audit:**\n{rbi_md}"
         )
 
-    if any(k in q for k in ["covenant", "condition", "mitigat", "sanction", "ews", "cam", "freeze", "ring-fenc"]):
+    # 10. Covenants / EWS / CAM PDF
+    if any(k in q for k in ["covenant", "condition", "mitigat", "sanction", "ews", "cam", "pdf", "freeze", "committee"]):
         cov_md = "\n".join([f"- {c}" for c in covenants])
         return (
-            f"### Sanction Covenants & EWS Triggers — {comp}\n"
-            f"**Mandatory Conditions Precedent & Ongoing Covenants:**\n{cov_md}\n\n"
-            f"**Post-Disbursement EWS Rule:** Automated drawing power freeze if monthly escrow/GST inflows contract by `>= 20%`."
+            f"### Sanction Covenants, CAM & EWS — {comp}\n"
+            f"**Triggered Sanction Covenants:**\n{cov_md}\n\n"
+            f"**CAM Export & EWS (Tab 4):** Download the formatted committee PDF in Tab 4 or test the monthly escrow inflow slider (`<= -20%` triggers an automatic drawing power freeze)."
         )
 
+    # 11. Full Company & Website Summary
     if any(k in q for k in ["everything", "overview", "summary", "profile", "company", "about", "all", "full", "detail", "cin", "segment"]):
         return (
             f"### Complete Dossier Brief — {comp} (`{app_id}`)\n"
@@ -192,19 +244,21 @@ def answer_crens_query(
             f"- **Recommendation:** **{score['decision']}**"
         )
 
-    for term, explanation in BANKING_GLOSSARY.items():
+    # 12. Direct Glossary Match
+    for term, explanation in WEBSITE_AND_BANKING_KB.items():
         if re.search(rf"\b{re.escape(term)}\b", q):
-            return f"### Term Guide: {term.upper()}\n{explanation}"
+            return f"### Concept Guide: {term.upper()}\n{explanation}"
 
+    # Default Helpful Menu
     return (
         f"**Crens in Duty** is synced with **{comp}** (`{app_id}` | Grade **{score['internal_rating']}** | PD **{score['probability_of_default_pct']}%**).\n\n"
-        "You can ask me anything across:\n"
+        "Ask me anything about the **website or active borrower**:\n"
+        "- **Website & Tabs:** *\"How does this website work?\"* or *\"Explain the charts and KPIs\"*\n"
         "- **Full Company Brief:** *\"Give me a full overview of this company\"*\n"
-        "- **P&L, Margins & Losses:** *\"Analyze revenue, EBITDA, and net profit/loss\"*\n"
-        "- **Balance Sheet & Liquidity:** *\"Break down working capital, inventory, and leverage\"*\n"
-        "- **Risk, SHAP & Stress DSCR:** *\"Why did it get this PD score and stressed DSCR?\"*\n"
-        "- **RBI, CIBIL & Legal:** *\"Check RBI compliance, CIBIL CMR, and litigation\"*\n"
-        "- **Banking Terms:** *\"What is DSCR, TOL/TNW, MPBF, or WACC?\"*"
+        "- **P&L, Margins & Losses:** *\"Analyze revenue, EBITDA, and net profit or loss\"*\n"
+        "- **Balance Sheet & Ratios:** *\"Break down working capital, inventory, and leverage\"*\n"
+        "- **Risk, SHAP & RBI:** *\"Why did it get this PD score and RBI status?\"*\n"
+        "- **Banking Terms:** *\"What is DSCR, TOL/TNW, MPBF, EWS, or WACC?\"*"
     )
 
 
@@ -1010,7 +1064,7 @@ elif st.session_state["step_page"] == 3:
                 "content": (
                     f"### Senior Underwriting Desk Ready\n"
                     f"Active dossier: **{spread_data['company_name']}** (`{spread_data['applicant_id']}`). "
-                    "Ask me anything about **P&L / net profit or loss**, **working capital**, **SHAP risk drivers**, **RBI norms**, or **banking terms**."
+                    "Ask me anything about **how this website works**, **charts & KPIs**, **P&L / net profit or loss**, **SHAP risk drivers**, **RBI norms**, or **banking terms**."
                 ),
             }
         ]
@@ -1135,6 +1189,7 @@ elif st.session_state["step_page"] == 3:
             edited_note = st.text_area("Executive Appraisal Summary", value=narrative, height=100)
             st.dataframe(pd.DataFrame([{"Sanction Covenant": c} for c in covenants]), use_container_width=True, hide_index=True)
 
+            Path("outputs").mkdir(exist_ok=True)
             pdf_file = f"outputs/{spread_data['applicant_id']}_{spread_data['company_name'].replace(' ', '_')}_CAM.pdf"
             export_cam_pdf(spread_data, score_data, compliance_checks, covenants, edited_note, pdf_file)
 
@@ -1187,11 +1242,11 @@ elif st.session_state["step_page"] == 3:
 
             qp1, qp2, qp3 = st.columns(3, gap="small")
             quick_ask = None
-            if qp1.button("Full Brief", use_container_width=True):
+            if qp1.button("Site Guide", use_container_width=True):
+                quick_ask = "How does this website work and what is on each page?"
+            if qp2.button("Full Brief", use_container_width=True):
                 quick_ask = "Give me a full overview of this company"
-            if qp2.button("P&L / Loss", use_container_width=True):
-                quick_ask = "Analyze revenue, EBITDA, and net profit or loss"
-            if qp3.button("SHAP & RBI", use_container_width=True):
+            if qp3.button("P&L & SHAP", use_container_width=True):
                 quick_ask = "Why did it get this PD score and SHAP drivers?"
 
             msg_box = st.container(height=390, border=False)
@@ -1209,7 +1264,7 @@ elif st.session_state["step_page"] == 3:
                         )
                 st.markdown("".join(bubbles_html), unsafe_allow_html=True)
 
-            typed_q = st.chat_input("Ask Crens about financials, loss, terms, RBI...")
+            typed_q = st.chat_input("Ask Crens about site, financials, charts, RBI...")
             final_q = quick_ask or typed_q
             if final_q:
                 st.session_state["crens_messages"].append({"role": "user", "content": final_q})
