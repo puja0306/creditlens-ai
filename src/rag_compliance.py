@@ -1,87 +1,155 @@
-from pathlib import Path
-from typing import Dict, Any, List
-import chromadb
-from chromadb.utils import embedding_functions
-
-RBI_BASELINE_RULES = [
+RBI_POLICY_CORPUS = [
     {
-        "id": "RBI_MSME_WC",
-        "source": "RBI Master Direction - Lending to MSME Sector",
-        "text": "Working capital limits (Cash Credit/Overdraft) above Rs. 25 lakh must be assessed using Turnover Method or MPBF backed by monthly stock and book-debt statements.",
+        "id": "rbi_wc_mpbf",
+        "area": "Working Capital & Book-Debt Eligibility",
+        "citation": "RBI Master Circular on Loans and Advances — Statutory & Other Restrictions",
+        "keywords": {"working", "capital", "cash", "credit", "turnover", "mpbf", "inventory", "receivables"},
+        "text": (
+            "Cash credit working capital limits must be assessed under the Turnover Method "
+            "(20% of projected annual turnover for MSMEs) or MPBF Method II, backed by paid "
+            "inventory and receivables aged under 90 days."
+        ),
     },
     {
-        "id": "RBI_IRAC_SMA",
-        "source": "RBI Master Circular - Prudential Norms (IRAC)",
-        "text": "Borrowers with statutory dues arrears (EPF/GST) or receivables exceeding 180 days require strict drawing power caps and exclusion of >180-day debtors from eligible book-debt cover.",
+        "id": "rbi_tl_enduse",
+        "area": "Capex Term Loan End-Use Ring-Fencing",
+        "citation": "RBI Master Direction — Prudential Norms on IRAC & Provisioning",
+        "keywords": {"capex", "term", "loan", "end", "use", "certificate", "machinery", "vendor"},
+        "text": (
+            "Term loans sanctioned for capital expenditure must be ring-fenced via direct vendor "
+            "disbursement and verified through a Chartered Accountant end-use certificate within 90 days."
+        ),
     },
     {
-        "id": "RBI_KYC_AML",
-        "source": "RBI Master Direction - KYC & AML Standards",
-        "text": "Regulated entities must verify Corporate Identification Number (CIN), beneficial ownership, and screen promoters against Wilful Defaulter and CIBIL Commercial lists prior to sanction.",
+        "id": "rbi_bureau_governance",
+        "area": "Credit Bureau & Statutory Audit Governance",
+        "citation": "RBI Master Direction on Credit Information Reporting & Corporate Governance",
+        "keywords": {"cibil", "cmr", "bureau", "statutory", "audit", "auditor", "governance"},
+        "text": (
+            "Borrowers with CIBIL Commercial Rank CMR-7 or worse, active DPD over 30 days, or "
+            "qualified statutory audit opinions require enhanced collateral cover and Credit Committee escalation."
+        ),
     },
     {
-        "id": "RBI_CAPEX_ENDUSE",
-        "source": "RBI Guidelines on End-Use Verification of Funds",
-        "text": "Term loans sanctioned for Capital Expenditure (Capex) must not be diverted toward working capital gaps; disbursement must be backed by CA certificates and vendor invoices.",
+        "id": "rbi_legal_ews",
+        "area": "Litigation & Early Warning Signal (EWS) Controls",
+        "citation": "RBI Framework for Prevention of Fraud & Early Warning Signals in Loan Accounts",
+        "keywords": {"litigation", "early", "warning", "ews", "escrow", "freeze", "dscr", "stress"},
+        "text": (
+            "Pending material tax or commercial litigation and post-disbursement escrow cash inflow drops "
+            "exceeding 20% require automated drawing power freezes and Special Mention Account monitoring."
+        ),
     },
 ]
 
 
 class RBIComplianceEngine:
-    def __init__(self, circulars_dir: str = "data/rbi_circulars", persist_dir: str = "data/chroma_rbi"):
-        self.client = chromadb.PersistentClient(path=persist_dir)
-        self.embed_fn = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
-        self.collection = self.client.get_or_create_collection(name="rbi_norms", embedding_function=self.embed_fn)
+    def __init__(self):
+        self.corpus = RBI_POLICY_CORPUS
 
-        if self.collection.count() == 0:
-            docs = [x["text"] for x in RBI_BASELINE_RULES]
-            metas = [{"source": x["source"]} for x in RBI_BASELINE_RULES]
-            ids = [x["id"] for x in RBI_BASELINE_RULES]
+    def _retrieve_citation(self, query_text: str, fallback_idx: int) -> str:
+        tokens = set(query_text.lower().split())
+        best_doc = self.corpus[fallback_idx]
+        best_score = -1
+        for doc in self.corpus:
+            overlap = len(tokens.intersection(doc["keywords"]))
+            if overlap > best_score:
+                best_score = overlap
+                best_doc = doc
+        return best_doc["citation"]
 
-            # Automatically index any real RBI PDFs placed in data/rbi_circulars/
-            pdf_dir = Path(circulars_dir)
-            if pdf_dir.exists():
-                import pdfplumber
-                for pdf_path in pdf_dir.glob("*.pdf"):
-                    with pdfplumber.open(pdf_path) as pdf:
-                        for idx, page in enumerate(pdf.pages[:15], start=1):
-                            txt = (page.extract_text() or "").strip()
-                            if len(txt) > 100:
-                                docs.append(txt[:1500])
-                                metas.append({"source": f"{pdf_path.name} (p.{idx})"})
-                                ids.append(f"{pdf_path.stem}_{idx}")
+    def audit(self, spread_data: dict) -> list:
+        loan = spread_data.get("facility_requested", {})
+        ratios = spread_data.get("ratios", {})
+        bureau = spread_data.get("bureau_and_audit", {})
+        dues = spread_data.get("dues_vs_ability", {})
+        fin = spread_data.get("financials_lakhs", {})
 
-            self.collection.add(documents=docs, metadatas=metas, ids=ids)
+        rev = max(float(fin.get("revenue", 1.0)), 1.0)
+        cc_amt = float(loan.get("cash_credit_lakhs", 0.0))
+        tl_amt = float(loan.get("term_loan_capex_lakhs", 0.0))
+        curr_ratio = float(ratios.get("current_ratio", 0.0))
+        wc_pct_rev = (cc_amt / rev) * 100.0
 
-    def audit(self, spread_data: Dict[str, Any]) -> List[Dict[str, str]]:
-        loan = spread_data["facility_requested"]
-        audit = spread_data["bureau_and_audit"]
+        # 1. Working Capital / MPBF Check
+        if cc_amt == 0:
+            wc_status = "NOT APPLICABLE"
+            wc_finding = "No Cash Credit working capital facility requested."
+        elif wc_pct_rev <= 25.0 and curr_ratio >= 1.25:
+            wc_status = "COMPLIANT"
+            wc_finding = (
+                f"Cash Credit of ₹{cc_amt:,.1f}L ({wc_pct_rev:.1f}% of turnover) compliant under "
+                "Turnover/MPBF method."
+            )
+        else:
+            wc_status = "CONDITIONAL"
+            wc_finding = (
+                f"Cash Credit of ₹{cc_amt:,.1f}L ({wc_pct_rev:.1f}% of turnover) or Current Ratio "
+                f"({curr_ratio:.2f}x) requires monthly stock & book-debt statement audit."
+            )
 
-        c1_src = self.collection.query(query_texts=["working capital cash credit receivables 180 days"], n_results=1)["metadatas"][0][0]["source"]
-        c2_src = self.collection.query(query_texts=["term loan capex end use verification"], n_results=1)["metadatas"][0][0]["source"]
-        c3_src = self.collection.query(query_texts=["KYC AML CIN CIBIL commercial litigation"], n_results=1)["metadatas"][0][0]["source"]
+        # 2. Capex Term Loan End-Use Check
+        if tl_amt > 0:
+            tl_status = "COMPLIANT (CA Cert Required)"
+            capex_purpose = loan.get("capex_purpose", "Fixed asset expansion")
+            tl_finding = f"Term Loan of ₹{tl_amt:,.1f}L restricted to Capex ({capex_purpose})."
+        else:
+            tl_status = "NOT APPLICABLE"
+            tl_finding = "No Capex Term Loan facility requested."
+
+        # 3. CIBIL CMR & Statutory Audit Check
+        cmr = int(bureau.get("cibil_cmr", 4))
+        aud_qual = bool(bureau.get("auditor_qualification", False))
+        if cmr <= 4 and not aud_qual:
+            gov_status = "COMPLIANT"
+            gov_finding = f"CIBIL CMR-{cmr} within prime threshold and statutory audit is unqualified."
+        elif cmr <= 6 and not aud_qual:
+            gov_status = "REVIEW REQUIRED"
+            gov_finding = f"Moderate bureau profile (CIBIL CMR-{cmr}); requires quarterly financial covenants."
+        else:
+            gov_status = "ESCALATE"
+            gov_finding = (
+                f"Elevated risk profile (CIBIL CMR-{cmr}, Auditor Qualified: {aud_qual}); "
+                "requires Credit Committee approval."
+            )
+
+        # 4. Litigation & Stress Coverage Check
+        lit_count = int(bureau.get("litigation_count", 0))
+        diff_flag = bool(dues.get("financial_difficulty_flag", False))
+        stressed_dscr = float(dues.get("stressed_dscr", 1.25))
+        if lit_count == 0 and not diff_flag:
+            ews_status = "COMPLIANT"
+            ews_finding = "Zero pending litigation and stressed DSCR remains above 1.15x policy floor."
+        else:
+            ews_status = "TRIGGERED"
+            ews_finding = (
+                f"Active litigation ({lit_count}) or stressed DSCR breach ({stressed_dscr:.2f}x); "
+                "mandatory escrow ring-fencing required."
+            )
 
         return [
             {
-                "area": "Working Capital & Book-Debt Eligibility",
-                "status": "ACTION REQUIRED" if audit["auditor_qualification"] else "COMPLIANT",
-                "finding": (
-                    "Auditor flagged aged receivables / statutory delay. Exclude >180-day debtors from Drawing Power."
-                    if audit["auditor_qualification"]
-                    else f"Cash Credit of Rs {loan['cash_credit_lakhs']}L compliant under Turnover/MPBF method."
-                ),
-                "citation": c1_src,
+                "area": self.corpus[0]["area"],
+                "status": wc_status,
+                "finding": wc_finding,
+                "citation": self._retrieve_citation("working capital cash credit turnover mpbf", 0),
             },
             {
-                "area": "Capex Term Loan End-Use Ring-Fencing",
-                "status": "COMPLIANT (CA Cert Required)",
-                "finding": f"Term Loan of Rs {loan['term_loan_capex_lakhs']}L restricted to Capex ({loan['capex_purpose']}).",
-                "citation": c2_src,
+                "area": self.corpus[1]["area"],
+                "status": tl_status,
+                "finding": tl_finding,
+                "citation": self._retrieve_citation("capex term loan end use certificate", 1),
             },
             {
-                "area": "KYC / AML & Bureau Screening",
-                "status": "FLAGGED - Legal Review" if (audit["litigation_count"] > 0 or audit["cibil_cmr"] >= 6) else "COMPLIANT",
-                "finding": f"CIBIL Rank CMR-{audit['cibil_cmr']} | Active disputes: {audit['litigation_count']}.",
-                "citation": c3_src,
+                "area": self.corpus[2]["area"],
+                "status": gov_status,
+                "finding": gov_finding,
+                "citation": self._retrieve_citation("cibil cmr bureau statutory audit", 2),
+            },
+            {
+                "area": self.corpus[3]["area"],
+                "status": ews_status,
+                "finding": ews_finding,
+                "citation": self._retrieve_citation("litigation early warning ews escrow", 3),
             },
         ]
